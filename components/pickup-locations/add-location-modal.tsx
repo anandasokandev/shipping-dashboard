@@ -1,6 +1,7 @@
 "use client"
 
 import { Switch } from "@/components/ui/switch"
+import { Label } from "@/components/ui/label"
 
 import { Input } from "@/components/ui/input"
 
@@ -73,12 +74,9 @@ export function AddLocationModal({ open, onOpenChange }: AddLocationModalProps) 
         </FormFieldWrapper>
       </div>
 
-      <div className="flex items-center space-x-2">
-        <FormFieldWrapper label="Set as default pickup location" htmlFor="default">
-          <FormFieldWrapper.Content>
-            <Switch id="default" checked={isDefault} onCheckedChange={setIsDefault} />
-          </FormFieldWrapper.Content>
-        </FormFieldWrapper>
+      <div className="flex items-center space-x-2 pt-4">
+        <Switch id="default" checked={isDefault} onCheckedChange={setIsDefault} />
+        <Label htmlFor="default">Set as default pickup location</Label>
       </div>
     </FormModal>
   )
